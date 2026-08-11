@@ -102,14 +102,13 @@
     <div class="ghost" id="ghost"></div>
     <div class="eyebrow" id="eyebrow">Siap dimulai</div>
     <div class="q empty" id="q">Tekan tombol di bawah untuk mengambil satu soal secara acak dari poster PMKP.</div>
-    <div class="answer hidden" id="a"></div>
   </div>
 
   <button class="draw" id="draw">Ambil soal acak</button>
 
   <div class="meta">
-    <span id="counter">18 soal tersedia</span>
-    <button id="keyBtn">Mode penjaga booth</button>
+    <span id="counter">20 soal tersedia</span>
+    <span>Poster PMKP &mdash; 4 blok materi</span>
   </div>
 </main>
 
@@ -120,41 +119,39 @@
 
 <script>
 const DATA = [
- ["Pelaporan IKP","navy","Ada berapa tahap alur pelaporan IKP pada poster ini? Sebutkan urutannya.","5 tahap: Insiden terjadi → Isi formulir IKP di Sistem PRIMUT → Verifikasi oleh Komite Mutu → Analisis (investigasi sederhana/RCA) → RTL &amp; monitoring."],
- ["Pelaporan IKP","navy","Sebuah insiden baru saja terjadi. Apa yang <em>pertama</em> harus dilakukan sebelum menulis laporan?","Mengutamakan keselamatan pasien lebih dulu — amankan/stabilkan kondisi pasien, baru kemudian lakukan pelaporan."],
- ["Pelaporan IKP","navy","Melalui sistem apa laporan IKP di rumah sakit ini diisi, dan bagaimana syarat pengisiannya?","Melalui Sistem PRIMUT; laporan harus diisi secara lengkap dan akurat."],
- ["Pelaporan IKP","navy","Siapa yang melakukan verifikasi laporan IKP, dan apa tujuan verifikasi tersebut?","Komite Mutu. Tujuannya memastikan kelengkapan dan keabsahan data laporan."],
- ["Pelaporan IKP","navy","Tahap ke-5 adalah RTL &amp; Monitoring. Mengapa proses tidak boleh berhenti setelah analisis selesai?","Analisis hanya menemukan penyebab. Perbaikan baru nyata bila rencana tindak lanjut diimplementasikan dan efektivitasnya dimonitor secara berkala."],
- ["Pelaporan IKP","navy","Apa pesan utama poster tentang insiden yang dianggap &ldquo;kecil&rdquo; atau nyaris cedera (<em>near miss</em>)?","Laporkan setiap insiden sekecil apapun, demi pembelajaran dan perbaikan. <em>Near miss</em> justru peluang mencegah kejadian sesungguhnya tanpa ada korban."],
+ ["Pelaporan IKP","navy","Ada berapa tahap alur pelaporan IKP pada poster ini? Sebutkan urutannya."],
+ ["Pelaporan IKP","navy","Sebuah insiden baru saja terjadi. Apa yang <em>pertama</em> harus dilakukan sebelum menulis laporan?"],
+ ["Pelaporan IKP","navy","Melalui sistem apa laporan IKP di rumah sakit ini diisi, dan bagaimana syarat pengisiannya?"],
+ ["Pelaporan IKP","navy","Siapa yang melakukan verifikasi laporan IKP, dan apa tujuan verifikasi tersebut?"],
+ ["Pelaporan IKP","navy","Tahap ke-5 adalah RTL &amp; Monitoring. Mengapa proses tidak boleh berhenti setelah analisis selesai?"],
+ ["Pelaporan IKP","navy","Apa pesan utama poster tentang insiden yang dianggap &ldquo;kecil&rdquo; atau nyaris cedera (<em>near miss</em>)?"],
 
- ["Indikator Mutu","gold","Sebutkan tiga kelompok indikator mutu yang ada pada poster.","INM (Indikator Nasional Mutu), IMP-RS (Indikator Mutu Prioritas Rumah Sakit), dan IMP-Unit (Indikator Mutu Prioritas Unit)."],
- ["Indikator Mutu","gold","Apa yang membedakan INM dengan IMP-RS?","INM ditetapkan pemerintah dan berlaku nasional untuk mengukur mutu &amp; keselamatan pelayanan di Indonesia; IMP-RS ditetapkan rumah sakit sendiri sesuai prioritas dan tujuan strategisnya."],
- ["Indikator Mutu","gold","Sebutkan minimal 4 dari 6 area yang menjadi dasar penetapan IMP-RS.","(1) Sasaran Keselamatan Pasien (6 poin), (2) pelayanan klinis prioritas, (3) tujuan strategis, (4) perbaikan sistem, (5) manajemen risiko, (6) penelitian klinis &amp; program pendidikan kesehatan (apabila ada)."],
- ["Indikator Mutu","gold","Tiga kriteria apa yang dipakai untuk memilih prioritas indikator di tingkat unit?","<em>High cost, high risk, high volume</em> — disertai analisa prioritas berdasarkan <em>risk grading</em>."],
- ["Indikator Mutu","gold","Berapa kali indikator mutu unit dilaporkan, dan siapa yang bertanggung jawab atasnya?","Dilaporkan 1 bulan sekali; tanggung jawab seluruh staf ruangan — bukan hanya kepala unit atau penanggung jawab mutu."],
- ["Indikator Mutu","gold","Dimensi apa saja yang diukur sebuah indikator mutu unit menurut poster?","<em>Structure</em> (struktur/input), <em>Process</em> (proses), dan <em>Outcome</em> (hasil)."],
+ ["Indikator Mutu","gold","Sebutkan tiga kelompok indikator mutu yang ada pada poster."],
+ ["Indikator Mutu","gold","Apa yang membedakan INM dengan IMP-RS?"],
+ ["Indikator Mutu","gold","Sebutkan minimal 4 dari 6 area yang menjadi dasar penetapan IMP-RS."],
+ ["Indikator Mutu","gold","Tiga kriteria apa yang dipakai untuk memilih prioritas indikator di tingkat unit?"],
+ ["Indikator Mutu","gold","Berapa kali indikator mutu unit dilaporkan, dan siapa yang bertanggung jawab atasnya?"],
+ ["Indikator Mutu","gold","Dimensi apa saja yang diukur sebuah indikator mutu unit menurut poster?"],
 
- ["Manajemen Risiko","green","Sebutkan 5 langkah manajemen risiko sesuai poster.","Identifikasi → Analisis → Nilai risiko → Pengendalian → Monitoring &amp; review."],
- ["Manajemen Risiko","green","Nilai risiko dihitung dari dua komponen apa, dan menggunakan matriks berukuran berapa?","Dampak × Probabilitas, menggunakan matriks 5 × 5."],
- ["Manajemen Risiko","green","Sebutkan hierarki pengendalian risiko dari yang paling kuat ke paling lemah.","Eliminasi → Substitusi → Rekayasa (<em>engineering</em>) → Administratif → APD."],
- ["Manajemen Risiko","green","Suatu risiko dinilai dengan skor 13. Masuk band risiko yang mana?","Band <strong>Tinggi</strong> (rentang 11–16)."],
- ["Manajemen Risiko","green","Sebutkan dua metode analisis penyebab risiko/insiden yang disebut pada poster.","Pilih dua dari: RCA (<em>Root Cause Analysis</em>), Fishbone (diagram tulang ikan), dan 5 Why."],
+ ["Manajemen Risiko","green","Sebutkan 5 langkah manajemen risiko sesuai poster."],
+ ["Manajemen Risiko","green","Nilai risiko dihitung dari dua komponen apa, dan menggunakan matriks berukuran berapa?"],
+ ["Manajemen Risiko","green","Sebutkan hierarki pengendalian risiko dari yang paling kuat ke paling lemah."],
+ ["Manajemen Risiko","green","Suatu risiko dinilai dengan skor 13. Masuk band risiko yang mana?"],
+ ["Manajemen Risiko","green","Sebutkan dua metode analisis penyebab risiko/insiden yang disebut pada poster."],
 
- ["Budaya Keselamatan","red","Sebutkan 5 komponen budaya keselamatan pada poster.","Kepemimpinan, komunikasi terbuka, pembelajaran berkelanjutan, kerjasama tim, dan fokus pada perbaikan."],
- ["Budaya Keselamatan","red","Apa maksud &ldquo;fokus pada perbaikan&rdquo; dalam menangani sebuah insiden?","Bukan mencari siapa yang salah, tetapi memperbaiki sistem yang memungkinkan insiden itu terjadi."],
- ["Budaya Keselamatan","red","Apa yang dimaksud &ldquo;komunikasi terbuka&rdquo; dan mengapa itu penting bagi pelaporan insiden?","Berani bicara, menyampaikan isu, dan melaporkan insiden tanpa takut disalahkan. Tanpa rasa aman ini insiden akan disembunyikan dan RS kehilangan kesempatan belajar."]
+ ["Budaya Keselamatan","red","Sebutkan 5 komponen budaya keselamatan pada poster."],
+ ["Budaya Keselamatan","red","Apa maksud &ldquo;fokus pada perbaikan&rdquo; dalam menangani sebuah insiden?"],
+ ["Budaya Keselamatan","red","Apa yang dimaksud &ldquo;komunikasi terbuka&rdquo; dan mengapa itu penting bagi pelaporan insiden?"]
 ];
 const TONE = {navy:"#12356B", gold:"#F2A600", green:"#2F8552", red:"#C93A28"};
 
 let pool = [];
-let keyMode = false;
 let current = null;
 
 const card=document.getElementById("card"), spine=document.getElementById("spine"),
       ghost=document.getElementById("ghost"), eyebrow=document.getElementById("eyebrow"),
-      qEl=document.getElementById("q"), aEl=document.getElementById("a"),
-      drawBtn=document.getElementById("draw"), counter=document.getElementById("counter"),
-      keyBtn=document.getElementById("keyBtn");
+      qEl=document.getElementById("q"),
+      drawBtn=document.getElementById("draw"), counter=document.getElementById("counter");
 
 function refill(){ pool = DATA.map((_,i)=>i); }
 refill();
@@ -165,15 +162,13 @@ function updateCounter(){
 updateCounter();
 
 function render(){
-  const [blok,tone,q,a] = DATA[current];
+  const [blok,tone,q] = DATA[current];
   spine.style.background = TONE[tone];
   eyebrow.textContent = blok;
   eyebrow.style.color = TONE[tone];
   ghost.textContent = String(current+1).padStart(2,"0");
   qEl.classList.remove("empty");
   qEl.innerHTML = q;
-  aEl.innerHTML = "<strong>Jawaban:</strong> " + a;
-  aEl.classList.toggle("hidden", !keyMode);
   card.classList.remove("flip"); void card.offsetWidth; card.classList.add("flip");
 }
 
@@ -186,11 +181,6 @@ drawBtn.addEventListener("click", ()=>{
   drawBtn.textContent = "Ambil soal berikutnya";
 });
 
-keyBtn.addEventListener("click", ()=>{
-  keyMode = !keyMode;
-  keyBtn.textContent = keyMode ? "Sembunyikan kunci" : "Mode penjaga booth";
-  if(current !== null) aEl.classList.toggle("hidden", !keyMode);
-});
 </script>
 </body>
 </html>
