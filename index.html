@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis PMKP — RS Primaya Pasar Kemis</title>
+<style>
+  :root{
+    --navy:#12356B; --navy-deep:#0B2145; --gold:#F2A600; --green:#2F8552; --red:#C93A28;
+    --paper:#F4F6FA; --ink:#101828; --muted:#5B6B84; --line:#DCE3EE;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    min-height:100dvh; display:flex; flex-direction:column;
+    -webkit-text-size-adjust:100%;
+  }
+  header{
+    background:linear-gradient(135deg,var(--navy-deep),var(--navy));
+    color:#fff; padding:22px 20px 18px; text-align:center;
+  }
+  .brand{font-size:11px; letter-spacing:.28em; text-transform:uppercase; opacity:.72}
+  h1{margin:8px 0 4px; font-size:26px; letter-spacing:-.02em; font-weight:800}
+  .tag{font-size:12.5px; opacity:.8}
+  .rule{height:3px; width:52px; background:var(--gold); margin:12px auto 0; border-radius:2px}
+
+  main{flex:1; width:100%; max-width:620px; margin:0 auto; padding:20px 16px 8px}
+
+  .card{
+    position:relative; background:#fff; border:1px solid var(--line); border-radius:14px;
+    box-shadow:0 10px 28px rgba(16,24,40,.07); overflow:hidden; min-height:250px;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:26px 22px 26px 30px;
+  }
+  .spine{position:absolute; left:0; top:0; bottom:0; width:9px; background:var(--line); transition:background .25s}
+  .ghost{
+    position:absolute; right:10px; bottom:-26px; font-size:150px; font-weight:800;
+    color:var(--line); opacity:.5; line-height:1; letter-spacing:-.05em; pointer-events:none;
+  }
+  .eyebrow{
+    font-size:10.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:14px;
+  }
+  .q{font-size:21px; line-height:1.45; font-weight:600; letter-spacing:-.01em; position:relative}
+  .q em{font-style:italic}
+  .empty{color:var(--muted); font-weight:500; font-size:17px; line-height:1.5}
+
+  .answer{
+    margin-top:18px; padding-top:14px; border-top:1px dashed var(--line);
+    font-size:15px; line-height:1.55; color:#22314C; position:relative;
+  }
+  .answer strong{color:var(--navy)}
+  .hidden{display:none}
+
+  .draw{
+    margin-top:18px; width:100%; border:0; border-radius:12px; cursor:pointer;
+    background:var(--navy); color:#fff; font-size:17px; font-weight:700; padding:17px 20px;
+    letter-spacing:.01em; font-family:inherit; transition:transform .12s, background .2s;
+  }
+  .draw:hover{background:var(--navy-deep)}
+  .draw:active{transform:scale(.985)}
+  .draw:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+
+  .meta{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    margin-top:14px; font-size:12.5px; color:var(--muted);
+  }
+  .meta button{
+    background:none; border:0; color:var(--muted); font:inherit; font-size:12.5px;
+    text-decoration:underline; cursor:pointer; padding:4px 0;
+  }
+  .meta button:focus-visible{outline:2px solid var(--navy); outline-offset:2px}
+
+  footer{
+    text-align:center; font-size:11.5px; color:var(--muted);
+    padding:18px 16px 26px; line-height:1.6;
+  }
+  footer span{color:var(--navy); font-weight:700}
+
+  @media (prefers-reduced-motion:no-preference){
+    .card.flip{animation:pop .32s ease-out}
+    @keyframes pop{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  }
+  @media (max-width:400px){ .q{font-size:19px} h1{font-size:22px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Pokja PMKP &middot; RS Primaya Pasar Kemis</div>
+  <h1>Kuis Poster PMKP</h1>
+  <div class="tag">Mutu adalah komitmen, keselamatan pasien adalah prioritas</div>
+  <div class="rule"></div>
+</header>
+
+<main>
+  <div class="card" id="card">
+    <div class="spine" id="spine"></div>
+    <div class="ghost" id="ghost"></div>
+    <div class="eyebrow" id="eyebrow">Siap dimulai</div>
+    <div class="q empty" id="q">Tekan tombol di bawah untuk mengambil satu soal secara acak dari poster PMKP.</div>
+    <div class="answer hidden" id="a"></div>
+  </div>
+
+  <button class="draw" id="draw">Ambil soal acak</button>
+
+  <div class="meta">
+    <span id="counter">18 soal tersedia</span>
+    <button id="keyBtn">Mode penjaga booth</button>
+  </div>
+</main>
+
+<footer>
+  Laporkan setiap insiden, sekecil apapun, demi pembelajaran dan perbaikan.<br>
+  <span>Keselamatan pasien tanggung jawab kita semua.</span>
+</footer>
+
+<script>
+const DATA = [
+ ["Pelaporan IKP","navy","Ada berapa tahap alur pelaporan IKP pada poster ini? Sebutkan urutannya.","5 tahap: Insiden terjadi → Isi formulir IKP di Sistem PRIMUT → Verifikasi oleh Komite Mutu → Analisis (investigasi sederhana/RCA) → RTL &amp; monitoring."],
+ ["Pelaporan IKP","navy","Sebuah insiden baru saja terjadi. Apa yang <em>pertama</em> harus dilakukan sebelum menulis laporan?","Mengutamakan keselamatan pasien lebih dulu — amankan/stabilkan kondisi pasien, baru kemudian lakukan pelaporan."],
+ ["Pelaporan IKP","navy","Melalui sistem apa laporan IKP di rumah sakit ini diisi, dan bagaimana syarat pengisiannya?","Melalui Sistem PRIMUT; laporan harus diisi secara lengkap dan akurat."],
+ ["Pelaporan IKP","navy","Siapa yang melakukan verifikasi laporan IKP, dan apa tujuan verifikasi tersebut?","Komite Mutu. Tujuannya memastikan kelengkapan dan keabsahan data laporan."],
+ ["Pelaporan IKP","navy","Tahap ke-5 adalah RTL &amp; Monitoring. Mengapa proses tidak boleh berhenti setelah analisis selesai?","Analisis hanya menemukan penyebab. Perbaikan baru nyata bila rencana tindak lanjut diimplementasikan dan efektivitasnya dimonitor secara berkala."],
+ ["Pelaporan IKP","navy","Apa pesan utama poster tentang insiden yang dianggap &ldquo;kecil&rdquo; atau nyaris cedera (<em>near miss</em>)?","Laporkan setiap insiden sekecil apapun, demi pembelajaran dan perbaikan. <em>Near miss</em> justru peluang mencegah kejadian sesungguhnya tanpa ada korban."],
+
+ ["Indikator Mutu","gold","Sebutkan tiga kelompok indikator mutu yang ada pada poster.","INM (Indikator Nasional Mutu), IMP-RS (Indikator Mutu Prioritas Rumah Sakit), dan IMP-Unit (Indikator Mutu Prioritas Unit)."],
+ ["Indikator Mutu","gold","Apa yang membedakan INM dengan IMP-RS?","INM ditetapkan pemerintah dan berlaku nasional untuk mengukur mutu &amp; keselamatan pelayanan di Indonesia; IMP-RS ditetapkan rumah sakit sendiri sesuai prioritas dan tujuan strategisnya."],
+ ["Indikator Mutu","gold","Sebutkan minimal 4 dari 6 area yang menjadi dasar penetapan IMP-RS.","(1) Sasaran Keselamatan Pasien (6 poin), (2) pelayanan klinis prioritas, (3) tujuan strategis, (4) perbaikan sistem, (5) manajemen risiko, (6) penelitian klinis &amp; program pendidikan kesehatan (apabila ada)."],
+ ["Indikator Mutu","gold","Tiga kriteria apa yang dipakai untuk memilih prioritas indikator di tingkat unit?","<em>High cost, high risk, high volume</em> — disertai analisa prioritas berdasarkan <em>risk grading</em>."],
+ ["Indikator Mutu","gold","Berapa kali indikator mutu unit dilaporkan, dan siapa yang bertanggung jawab atasnya?","Dilaporkan 1 bulan sekali; tanggung jawab seluruh staf ruangan — bukan hanya kepala unit atau penanggung jawab mutu."],
+ ["Indikator Mutu","gold","Dimensi apa saja yang diukur sebuah indikator mutu unit menurut poster?","<em>Structure</em> (struktur/input), <em>Process</em> (proses), dan <em>Outcome</em> (hasil)."],
+
+ ["Manajemen Risiko","green","Sebutkan 5 langkah manajemen risiko sesuai poster.","Identifikasi → Analisis → Nilai risiko → Pengendalian → Monitoring &amp; review."],
+ ["Manajemen Risiko","green","Nilai risiko dihitung dari dua komponen apa, dan menggunakan matriks berukuran berapa?","Dampak × Probabilitas, menggunakan matriks 5 × 5."],
+ ["Manajemen Risiko","green","Sebutkan hierarki pengendalian risiko dari yang paling kuat ke paling lemah.","Eliminasi → Substitusi → Rekayasa (<em>engineering</em>) → Administratif → APD."],
+ ["Manajemen Risiko","green","Suatu risiko dinilai dengan skor 13. Masuk band risiko yang mana?","Band <strong>Tinggi</strong> (rentang 11–16)."],
+ ["Manajemen Risiko","green","Sebutkan dua metode analisis penyebab risiko/insiden yang disebut pada poster.","Pilih dua dari: RCA (<em>Root Cause Analysis</em>), Fishbone (diagram tulang ikan), dan 5 Why."],
+
+ ["Budaya Keselamatan","red","Sebutkan 5 komponen budaya keselamatan pada poster.","Kepemimpinan, komunikasi terbuka, pembelajaran berkelanjutan, kerjasama tim, dan fokus pada perbaikan."],
+ ["Budaya Keselamatan","red","Apa maksud &ldquo;fokus pada perbaikan&rdquo; dalam menangani sebuah insiden?","Bukan mencari siapa yang salah, tetapi memperbaiki sistem yang memungkinkan insiden itu terjadi."],
+ ["Budaya Keselamatan","red","Apa yang dimaksud &ldquo;komunikasi terbuka&rdquo; dan mengapa itu penting bagi pelaporan insiden?","Berani bicara, menyampaikan isu, dan melaporkan insiden tanpa takut disalahkan. Tanpa rasa aman ini insiden akan disembunyikan dan RS kehilangan kesempatan belajar."]
+];
+const TONE = {navy:"#12356B", gold:"#F2A600", green:"#2F8552", red:"#C93A28"};
+
+let pool = [];
+let keyMode = false;
+let current = null;
+
+const card=document.getElementById("card"), spine=document.getElementById("spine"),
+      ghost=document.getElementById("ghost"), eyebrow=document.getElementById("eyebrow"),
+      qEl=document.getElementById("q"), aEl=document.getElementById("a"),
+      drawBtn=document.getElementById("draw"), counter=document.getElementById("counter"),
+      keyBtn=document.getElementById("keyBtn");
+
+function refill(){ pool = DATA.map((_,i)=>i); }
+refill();
+
+function updateCounter(){
+  counter.textContent = pool.length ? pool.length + " soal tersisa" : "Semua soal sudah keluar — putaran diulang";
+}
+updateCounter();
+
+function render(){
+  const [blok,tone,q,a] = DATA[current];
+  spine.style.background = TONE[tone];
+  eyebrow.textContent = blok;
+  eyebrow.style.color = TONE[tone];
+  ghost.textContent = String(current+1).padStart(2,"0");
+  qEl.classList.remove("empty");
+  qEl.innerHTML = q;
+  aEl.innerHTML = "<strong>Jawaban:</strong> " + a;
+  aEl.classList.toggle("hidden", !keyMode);
+  card.classList.remove("flip"); void card.offsetWidth; card.classList.add("flip");
+}
+
+drawBtn.addEventListener("click", ()=>{
+  if(!pool.length) refill();
+  const pick = Math.floor(Math.random()*pool.length);
+  current = pool.splice(pick,1)[0];
+  render();
+  updateCounter();
+  drawBtn.textContent = "Ambil soal berikutnya";
+});
+
+keyBtn.addEventListener("click", ()=>{
+  keyMode = !keyMode;
+  keyBtn.textContent = keyMode ? "Sembunyikan kunci" : "Mode penjaga booth";
+  if(current !== null) aEl.classList.toggle("hidden", !keyMode);
+});
+</script>
+</body>
+</html>
